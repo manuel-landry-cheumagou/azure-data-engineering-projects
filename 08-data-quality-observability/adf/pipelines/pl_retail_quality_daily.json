@@ -1,0 +1,400 @@
+{
+  "name": "pl_retail_quality_daily",
+  "properties": {
+    "activities": [
+      {
+        "dependsOn": [],
+        "inputs": [
+          {
+            "referenceName": "ds_landing_products",
+            "type": "DatasetReference"
+          }
+        ],
+        "name": "Copy_Products_To_Bronze",
+        "outputs": [
+          {
+            "parameters": {
+              "runDate": "@{formatDateTime(utcnow(), 'yyyyMMdd')}"
+            },
+            "referenceName": "ds_bronze_products",
+            "type": "DatasetReference"
+          }
+        ],
+        "policy": {
+          "retry": 1,
+          "retryIntervalInSeconds": 30,
+          "secureInput": false,
+          "secureOutput": false,
+          "timeout": "0.12:00:00"
+        },
+        "type": "Copy",
+        "typeProperties": {
+          "enableStaging": false,
+          "sink": {
+            "storeSettings": {
+              "type": "AzureBlobFSWriteSettings"
+            },
+            "type": "ParquetSink"
+          },
+          "source": {
+            "storeSettings": {
+              "recursive": false,
+              "type": "AzureBlobFSReadSettings"
+            },
+            "type": "DelimitedTextSource"
+          }
+        }
+      },
+      {
+        "dependsOn": [],
+        "inputs": [
+          {
+            "referenceName": "ds_landing_customers",
+            "type": "DatasetReference"
+          }
+        ],
+        "name": "Copy_Customers_To_Bronze",
+        "outputs": [
+          {
+            "parameters": {
+              "runDate": "@{formatDateTime(utcnow(), 'yyyyMMdd')}"
+            },
+            "referenceName": "ds_bronze_customers",
+            "type": "DatasetReference"
+          }
+        ],
+        "policy": {
+          "retry": 1,
+          "retryIntervalInSeconds": 30,
+          "secureInput": false,
+          "secureOutput": false,
+          "timeout": "0.12:00:00"
+        },
+        "type": "Copy",
+        "typeProperties": {
+          "enableStaging": false,
+          "sink": {
+            "storeSettings": {
+              "type": "AzureBlobFSWriteSettings"
+            },
+            "type": "ParquetSink"
+          },
+          "source": {
+            "storeSettings": {
+              "recursive": false,
+              "type": "AzureBlobFSReadSettings"
+            },
+            "type": "DelimitedTextSource"
+          }
+        }
+      },
+      {
+        "dependsOn": [],
+        "inputs": [
+          {
+            "referenceName": "ds_landing_orders",
+            "type": "DatasetReference"
+          }
+        ],
+        "name": "Copy_Orders_To_Bronze",
+        "outputs": [
+          {
+            "parameters": {
+              "runDate": "@{formatDateTime(utcnow(), 'yyyyMMdd')}"
+            },
+            "referenceName": "ds_bronze_orders",
+            "type": "DatasetReference"
+          }
+        ],
+        "policy": {
+          "retry": 1,
+          "retryIntervalInSeconds": 30,
+          "secureInput": false,
+          "secureOutput": false,
+          "timeout": "0.12:00:00"
+        },
+        "type": "Copy",
+        "typeProperties": {
+          "enableStaging": false,
+          "sink": {
+            "storeSettings": {
+              "type": "AzureBlobFSWriteSettings"
+            },
+            "type": "ParquetSink"
+          },
+          "source": {
+            "storeSettings": {
+              "recursive": false,
+              "type": "AzureBlobFSReadSettings"
+            },
+            "type": "DelimitedTextSource"
+          }
+        }
+      },
+      {
+        "dependsOn": [
+          {
+            "activity": "Copy_Products_To_Bronze",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ],
+        "inputs": [
+          {
+            "parameters": {
+              "runDate": "@{formatDateTime(utcnow(), 'yyyyMMdd')}"
+            },
+            "referenceName": "ds_bronze_products",
+            "type": "DatasetReference"
+          }
+        ],
+        "name": "Copy_Products_To_Staging",
+        "outputs": [
+          {
+            "referenceName": "ds_stg_products",
+            "type": "DatasetReference"
+          }
+        ],
+        "policy": {
+          "retry": 1,
+          "retryIntervalInSeconds": 30,
+          "secureInput": false,
+          "secureOutput": false,
+          "timeout": "0.12:00:00"
+        },
+        "type": "Copy",
+        "typeProperties": {
+          "enableStaging": false,
+          "sink": {
+            "preCopyScript": "TRUNCATE TABLE stg.stg_products;",
+            "type": "AzureSqlSink",
+            "writeBehavior": "insert"
+          },
+          "source": {
+            "storeSettings": {
+              "recursive": false,
+              "type": "AzureBlobFSReadSettings"
+            },
+            "type": "ParquetSource"
+          }
+        }
+      },
+      {
+        "dependsOn": [
+          {
+            "activity": "Copy_Customers_To_Bronze",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ],
+        "inputs": [
+          {
+            "parameters": {
+              "runDate": "@{formatDateTime(utcnow(), 'yyyyMMdd')}"
+            },
+            "referenceName": "ds_bronze_customers",
+            "type": "DatasetReference"
+          }
+        ],
+        "name": "Copy_Customers_To_Staging",
+        "outputs": [
+          {
+            "referenceName": "ds_stg_customers",
+            "type": "DatasetReference"
+          }
+        ],
+        "policy": {
+          "retry": 1,
+          "retryIntervalInSeconds": 30,
+          "secureInput": false,
+          "secureOutput": false,
+          "timeout": "0.12:00:00"
+        },
+        "type": "Copy",
+        "typeProperties": {
+          "enableStaging": false,
+          "sink": {
+            "preCopyScript": "TRUNCATE TABLE stg.stg_customers;",
+            "type": "AzureSqlSink",
+            "writeBehavior": "insert"
+          },
+          "source": {
+            "storeSettings": {
+              "recursive": false,
+              "type": "AzureBlobFSReadSettings"
+            },
+            "type": "ParquetSource"
+          }
+        }
+      },
+      {
+        "dependsOn": [
+          {
+            "activity": "Copy_Orders_To_Bronze",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ],
+        "inputs": [
+          {
+            "parameters": {
+              "runDate": "@{formatDateTime(utcnow(), 'yyyyMMdd')}"
+            },
+            "referenceName": "ds_bronze_orders",
+            "type": "DatasetReference"
+          }
+        ],
+        "name": "Copy_Orders_To_Staging",
+        "outputs": [
+          {
+            "referenceName": "ds_stg_orders",
+            "type": "DatasetReference"
+          }
+        ],
+        "policy": {
+          "retry": 1,
+          "retryIntervalInSeconds": 30,
+          "secureInput": false,
+          "secureOutput": false,
+          "timeout": "0.12:00:00"
+        },
+        "type": "Copy",
+        "typeProperties": {
+          "enableStaging": false,
+          "sink": {
+            "preCopyScript": "TRUNCATE TABLE stg.stg_orders;",
+            "type": "AzureSqlSink",
+            "writeBehavior": "insert"
+          },
+          "source": {
+            "storeSettings": {
+              "recursive": false,
+              "type": "AzureBlobFSReadSettings"
+            },
+            "type": "ParquetSource"
+          }
+        }
+      },
+      {
+        "dependsOn": [
+          {
+            "activity": "Copy_Products_To_Staging",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          },
+          {
+            "activity": "Copy_Customers_To_Staging",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          },
+          {
+            "activity": "Copy_Orders_To_Staging",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ],
+        "linkedServiceName": {
+          "referenceName": "ls_azuresql",
+          "type": "LinkedServiceReference"
+        },
+        "name": "Load_Gold",
+        "policy": {
+          "retry": 1,
+          "retryIntervalInSeconds": 30,
+          "secureInput": false,
+          "secureOutput": false,
+          "timeout": "0.12:00:00"
+        },
+        "type": "SqlServerStoredProcedure",
+        "typeProperties": {
+          "storedProcedureName": "dbo.usp_load_gold",
+          "storedProcedureParameters": {
+            "LoadDate": {
+              "type": "String",
+              "value": "@{formatDateTime(utcnow(), 'yyyy-MM-dd')}"
+            }
+          }
+        }
+      },
+      {
+        "dependsOn": [
+          {
+            "activity": "Load_Gold",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ],
+        "linkedServiceName": {
+          "referenceName": "ls_azuresql",
+          "type": "LinkedServiceReference"
+        },
+        "name": "Run_Quality_Checks",
+        "policy": {
+          "retry": 0,
+          "retryIntervalInSeconds": 30,
+          "secureInput": false,
+          "secureOutput": false,
+          "timeout": "0.12:00:00"
+        },
+        "type": "SqlServerStoredProcedure",
+        "typeProperties": {
+          "storedProcedureName": "dbo.usp_run_quality_checks",
+          "storedProcedureParameters": {
+            "LoadDate": {
+              "type": "String",
+              "value": "@{formatDateTime(utcnow(), 'yyyy-MM-dd')}"
+            },
+            "FreshnessDays": {
+              "type": "Int32",
+              "value": 7
+            },
+            "FailOnViolation": {
+              "type": "Int32",
+              "value": 1
+            }
+          }
+        }
+      },
+      {
+        "dependsOn": [
+          {
+            "activity": "Run_Quality_Checks",
+            "dependencyConditions": [
+              "Failed"
+            ]
+          }
+        ],
+        "linkedServiceName": {
+          "referenceName": "ls_azuresql",
+          "type": "LinkedServiceReference"
+        },
+        "name": "Quarantine_Bad_Rows",
+        "policy": {
+          "retry": 1,
+          "retryIntervalInSeconds": 30,
+          "secureInput": false,
+          "secureOutput": false,
+          "timeout": "0.12:00:00"
+        },
+        "type": "SqlServerStoredProcedure",
+        "typeProperties": {
+          "storedProcedureName": "dbo.usp_quarantine_bad_rows",
+          "storedProcedureParameters": {
+            "LoadDate": {
+              "type": "String",
+              "value": "@{formatDateTime(utcnow(), 'yyyy-MM-dd')}"
+            }
+          }
+        }
+      }
+    ],
+    "description": "Retail sales ETL with data quality gates. Landing CSVs -> bronze Parquet -> SQL staging tables (silver) -> star schema (gold) via dbo.usp_load_gold (same as Project 01), then dbo.usp_run_quality_checks runs rules R01..R06 and logs them to dq.dq_check_results. If a blocking rule fails, the check activity fails, the pipeline takes the failure path: dbo.usp_quarantine_bad_rows copies the offending rows to dq.dq_quarantine, and the Azure Monitor alerts (pipeline failure + check failure) fire. Runs once a day from trg_daily_0230utc; also runnable on demand."
+  }
+}

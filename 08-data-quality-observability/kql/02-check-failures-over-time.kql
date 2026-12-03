@@ -1,0 +1,26 @@
+// 02-check-failures-over-time.kql — Data quality & observability (Project 08)
+// Data quality check failures over time, by rule.
+// Source: DQCheckResults_CL — the custom log the check runner writes when
+// run with --send-to-log-analytics (see checks/README.md). The table is
+// created automatically on first write; before the first forwarded run
+// this query returns nothing, which is expected.
+// Question it answers: which quality rule fails most often, and when?
+// Dashboard tile: stacked column chart — failures by rule, last 14 days.
+//   (The second query below is the fallback: it reads the same signal
+//   from the ADF activity log, no forwarding needed — it shows runs where
+//   the Run_Quality_Checks activity itself failed.)
+
+// --- Primary: failures from the forwarded check results ---
+DQCheckResults_CL
+| where TimeGenerated > ago(14d)
+| where Status == "FAIL"
+| summarize failures = count(), total_violations = sum(Violations)
+    by CheckId, CheckName, Day = bin(TimeGenerated, 1d)
+| order by Day desc, failures desc
+
+// --- Fallback: failures visible in the ADF activity log ---
+// ADFActivityRun
+// | where TimeGenerated > ago(14d)
+// | where ActivityName == "Run_Quality_Checks" and Status == "Failed"
+// | summarize failed_runs = count() by PipelineName, Day = bin(TimeGenerated, 1d)
+// | order by Day desc

@@ -1,0 +1,23 @@
+// 03-data-freshness.kql — Data quality & observability (Project 08)
+// Data freshness: when did each pipeline last succeed, and what did the
+// latest freshness check (R06) say?
+// Sources: ADFPipelineRun (last successful run per pipeline) and
+// DQCheckResults_CL (latest R06 result, forwarded by the check runner —
+// see checks/README.md; empty until the first forwarded run).
+// Question it answers: is data still flowing, or has the feed gone quiet?
+// Dashboard tile: two tiles — (a) table of last successful run per
+// pipeline with hours since, (b) R06 history (line: newest order age).
+
+// (a) Last successful run per pipeline, and hours since.
+ADFPipelineRun
+| where Status == "Succeeded"
+| summarize LastSuccess = max(End) by PipelineName
+| extend HoursSinceSuccess = round(datetime_diff("hour", now(), LastSuccess), 1)
+| order by HoursSinceSuccess desc
+
+// (b) Freshness check (R06) history — newest order age per run.
+// DQCheckResults_CL
+// | where CheckId == "R06"
+// | project TimeGenerated, RunDate, Status, Details
+// | order by TimeGenerated desc
+// | take 30

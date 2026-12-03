@@ -1,0 +1,24 @@
+{
+  "name": "trg_daily_0230utc",
+  "properties": {
+    "description": "Runs pl_retail_quality_daily every day at 02:30 UTC \u2014 30 minutes after Project 01's 02:00 run, so the two pipelines never fight over the same staging tables. Start the trigger in the ADF portal only after a manual run is green (see the project README, Step 8).",
+    "pipelines": [
+      {
+        "parameters": {},
+        "pipelineReference": {
+          "referenceName": "pl_retail_quality_daily",
+          "type": "PipelineReference"
+        }
+      }
+    ],
+    "type": "ScheduleTrigger",
+    "typeProperties": {
+      "recurrence": {
+        "frequency": "Day",
+        "interval": 1,
+        "startTime": "2026-12-03T02:30:00Z",
+        "timeZone": "UTC"
+      }
+    }
+  }
+}

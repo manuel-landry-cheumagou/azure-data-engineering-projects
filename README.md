@@ -20,7 +20,7 @@ dbt, SQL, Python, ADLS Gen2
 | 05 | [Synapse warehouse](05-synapse-warehouse/) | Dedicated SQL pool, star schema, serverless SQL views | ✅ Complete |
 | 06 | [Microsoft Fabric end to end](06-fabric-end-to-end/) | Lakehouse, notebooks, semantic model, report | ✅ Complete |
 | 07 | [Incremental loads & SCD Type 2 framework](07-incremental-scd2/) | Watermark pattern, reusable for any source | ✅ Complete |
-| 08 | Data quality & observability | Validation rules, pipeline monitoring, alerts, quality dashboard | 📋 Planned |
+| 08 | [Data quality & observability](08-data-quality-observability/) | Validation rules, pipeline monitoring, alerts, quality dashboard | ✅ Complete |
 | 09 | [CI/CD for data pipelines with Bicep + GitHub Actions](09-cicd-pipelines/) | IaC + pipeline deployment, dev to prod | ✅ Complete |
 | 10 | [Capstone: full modern data platform](10-capstone-platform/) | Ingest → lakehouse → warehouse → Power BI, with tests and monitoring | ✅ Complete |
 

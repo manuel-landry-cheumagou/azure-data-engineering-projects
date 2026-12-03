@@ -1,0 +1,19 @@
+// 00-pipeline-failure-rate.kql — Data quality & observability (Project 08)
+// Pipeline failure rate per pipeline, per day.
+// Source: ADFPipelineRun — the Data Factory diagnostic log. The Bicep
+// deploy sends PipelineRuns to this Log Analytics workspace (see
+// infra/modules/loganalytics.bicep); without that diagnostic setting
+// this table is empty.
+// Question it answers: which pipelines are failing, and is it getting
+// worse?
+// Dashboard tile: line chart — failure rate % by pipeline, last 14 days.
+
+ADFPipelineRun
+| where TimeGenerated > ago(14d)
+| summarize
+    runs = count(),
+    failures = countif(Status == "Failed"),
+    succeeded = countif(Status == "Succeeded")
+    by PipelineName, Day = bin(TimeGenerated, 1d)
+| extend failure_rate_pct = round(100.0 * failures / runs, 1)
+| order by Day desc, failure_rate_pct desc

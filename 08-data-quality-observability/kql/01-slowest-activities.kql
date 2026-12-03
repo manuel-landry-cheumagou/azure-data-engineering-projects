@@ -1,0 +1,20 @@
+// 01-slowest-activities.kql — Data quality & observability (Project 08)
+// Slowest pipeline activities, with average, max, and p95 durations.
+// Source: ADFActivityRun — the Data Factory diagnostic log (same
+// diagnostic setting as 00-pipeline-failure-rate.kql).
+// Question it answers: where is pipeline time going, and which activity
+// is the bottleneck when a run is slow?
+// Dashboard tile: table — top 10 activities by p95 duration, last 7 days.
+
+ADFActivityRun
+| where TimeGenerated > ago(7d)
+| where Status == "Succeeded"
+| extend DurationSeconds = datetime_diff("second", End, Start)
+| summarize
+    runs = count(),
+    avg_seconds = round(avg(DurationSeconds), 1),
+    max_seconds = max(DurationSeconds),
+    p95_seconds = round(percentile(DurationSeconds, 95), 1)
+    by PipelineName, ActivityName, ActivityType
+| order by p95_seconds desc
+| take 10
