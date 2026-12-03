@@ -22,7 +22,7 @@ dbt, SQL, Python, ADLS Gen2
 | 07 | Incremental loads & SCD Type 2 framework | Watermark pattern, reusable for any source | 📋 Planned |
 | 08 | Data quality & observability | Validation rules, pipeline monitoring, alerts, quality dashboard | 📋 Planned |
 | 09 | [CI/CD for data pipelines with Bicep + GitHub Actions](09-cicd-pipelines/) | IaC + pipeline deployment, dev to prod | ✅ Complete |
-| 10 | Capstone: full modern data platform | Ingest → lakehouse → warehouse → Power BI, with tests and monitoring | 📋 Planned |
+| 10 | [Capstone: full modern data platform](10-capstone-platform/) | Ingest → lakehouse → warehouse → Power BI, with tests and monitoring | ✅ Complete |
 
 ## How to use this repo
 

@@ -1,0 +1,74 @@
+// platform-dashboard.kql — KQL queries for the capstone dashboard (Project 10)
+// Paste these into Log Analytics (Azure portal → the Log Analytics
+// workspace from infra/) and save them as a workbook, or run them
+// ad-hoc when something looks wrong. They read the ADF diagnostic logs
+// that infra/main.bicep wires into the workspace.
+//
+// Table names (ADF diagnostic settings, see infra/main.bicep):
+//   ADFPipelineRun  — one row per pipeline run
+//   ADFActivityRun  — one row per activity run
+//   ADFTriggerRun   — one row per trigger run
+// All three carry Resource, PipelineName / ActivityName, Status,
+// Start, End, and (for failures) Error.
+
+// ---------------------------------------------------------------------------
+// 1. Capstone runs in the last 7 days — the first thing on the dashboard.
+//    One row per run: when it started, how long it took, did it succeed.
+// ---------------------------------------------------------------------------
+ADFPipelineRun
+| where PipelineName == "pl_capstone_daily"
+| where TimeGenerated > ago(7d)
+| project RunStart = Start, DurationMin = datetime_diff("minute", End, Start), Status, RunId
+| order by RunStart desc
+
+// ---------------------------------------------------------------------------
+// 2. Failed activities in the last 24 hours — what broke, and where.
+//    Empty result = a clean day. Any row here is the first thing to read
+//    in the morning (the runbook's step 1).
+// ---------------------------------------------------------------------------
+ADFActivityRun
+| where TimeGenerated > ago(24h)
+| where Status == "Failed"
+| project TimeGenerated, PipelineName, ActivityName, ActivityType, Error = parse_json(Error).message
+| order by TimeGenerated desc
+
+// ---------------------------------------------------------------------------
+// 3. Stage durations — how long each stage of the capstone takes.
+//    Use it to spot a stage that is getting slower over time (usually a
+//    Databricks cluster that takes longer to start, or a growing fact
+//    table slowing the warehouse load).
+// ---------------------------------------------------------------------------
+ADFActivityRun
+| where PipelineName == "pl_capstone_daily"
+| where TimeGenerated > ago(7d)
+| where Status == "Succeeded"
+| extend DurationMin = datetime_diff("minute", End, Start)
+| summarize avg(DurationMin), max(DurationMin), runs = count() by ActivityName
+| order by avg_DurationMin desc
+
+// ---------------------------------------------------------------------------
+// 4. Failure rate by stage, last 30 days — which stage fails most.
+//    If one stage dominates, fix that stage (or its source data) instead
+//    of re-running the whole pipeline every morning.
+// ---------------------------------------------------------------------------
+ADFActivityRun
+| where PipelineName == "pl_capstone_daily"
+| where TimeGenerated > ago(30d)
+| summarize
+    TotalRuns = count(),
+    FailedRuns = countif(Status == "Failed")
+    by ActivityName
+| extend FailurePct = round(100.0 * FailedRuns / TotalRuns, 1)
+| order by FailurePct desc
+
+// ---------------------------------------------------------------------------
+// 5. Trigger health — did the 02:00 UTC trigger actually fire?
+//    A missing row for today means the trigger is stopped or the factory
+//    was paused, not that the pipeline failed. Check the trigger state
+//    in ADF Author before re-running anything.
+// ---------------------------------------------------------------------------
+ADFTriggerRun
+| where TriggerName == "trg_capstone_daily_0200utc"
+| where TimeGenerated > ago(7d)
+| project TriggerTime = Start, Status, RunId
+| order by TriggerTime desc
