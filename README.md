@@ -14,7 +14,7 @@ Snowflake, dbt, SQL, Python, ADLS Gen2
 | # | Project | What it proves | Status |
 |---|---------|----------------|--------|
 | 01 | [Retail ETL with ADF](01-adf-retail-etl/) | ADF pipelines: CSV → ADLS Gen2 (bronze) → Azure SQL star schema (gold), daily trigger | ✅ Complete |
-| 02 | Medallion lakehouse with Databricks + Delta Lake | Bronze/Silver/Gold in a lakehouse, PySpark, incremental loads | 📋 Planned |
+| 02 | [Medallion lakehouse with Databricks + Delta Lake](02-databricks-medallion-lakehouse/) | Bronze/Silver/Gold in a lakehouse, PySpark, incremental loads | ✅ Complete |
 | 03 | Snowflake + dbt ELT | dbt models, tests, docs, snapshots on Snowflake | 📋 Planned |
 | 04 | Streaming with Event Hubs + Databricks | Real-time ingestion with Structured Streaming | 📋 Planned |
 | 05 | Synapse warehouse | Dedicated SQL pool, star schema, serverless SQL views | 📋 Planned |
