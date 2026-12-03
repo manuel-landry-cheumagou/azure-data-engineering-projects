@@ -93,7 +93,7 @@ flowchart LR
 │   ├── main.parameters.json  # non-secret parameters (edit the values)
 │   └── modules/
 │       ├── storage.bicep     # ADLS Gen2 + landing/bronze/silver/gold/checkpoints
-│       ├── databricks.bicep  # Databricks workspace (Standard tier)
+│       ├── databricks.bicep  # Databricks workspace (Premium tier)
 │       └── keyvault.bicep    # Key Vault + adls-account-key secret
 ├── notebooks/
 │   ├── 01_bronze_ingest.py   # landing CSVs -> Bronze Delta tables
@@ -114,8 +114,7 @@ flowchart LR
 2. Edit `infra/main.parameters.json` and set:
    - `environment`: `dev` (or any short lowercase name).
    - `location`: your region, e.g. `eastus`.
-   - `databricksSku`: `standard` (the default; `premium` is only needed
-     for Unity Catalog, which this project does not use).
+   - `databricksSku`: `premium` (the default — Standard was retired Oct 1, 2026; Premium is also needed for Unity Catalog, which this project does not use).
    - There is no password to set for this project — the only secret is
      the storage account key, which Bicep reads from the storage
      account and writes straight into Key Vault.
@@ -296,8 +295,8 @@ python3 generate_data.py --orders 500 --start 2026-12-03 --days 7 \
 
 | Resource | Tier | ~Cost |
 |---|---|---|
-| Databricks workspace | Standard | $0 (no workspace charge) |
-| Databricks cluster | Single node, Standard_DS3_v2 | ~$0.50–$0.75 / hour **while running** |
+| Databricks workspace | Premium | $0 (no workspace charge) |
+| Databricks cluster | Single node, Standard_DS3_v2 | ~$1.10 / hour **while running** (Premium all-purpose: ~1.5 DBU × $0.55 + VM) |
 | Storage account (ADLS Gen2) | Standard, hot | < $1 / month for this data volume |
 | Key Vault | Standard | < $1 / month |
 | **Total while running** | | **A few dollars a month if you stop the cluster between sessions** |

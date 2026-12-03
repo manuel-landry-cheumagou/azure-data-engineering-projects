@@ -1,11 +1,12 @@
-// modules/databricks.bicep — Azure Databricks workspace (Standard tier).
+// modules/databricks.bicep — Azure Databricks workspace (Premium tier).
 // The workspace is the compute home of the stream: notebooks run on a
 // single-node cluster you create inside it (see the README, Step 3).
 // Bicep creates the workspace only — clusters and jobs are created in the
 // Databricks UI or with the Databricks CLI, because they are workspace
 // objects, not ARM resources.
 //
-// Standard tier is the cheapest workspace tier. Premium is required for
+// Premium tier is required for new workspaces — Microsoft retired the
+// Standard tier on October 1, 2026. Premium is also required for
 // Unity Catalog, which this project does not use (tables are registered
 // in the workspace Hive metastore with paths in ADLS Gen2).
 
@@ -20,7 +21,7 @@ param workspaceName string
   'standard'
   'premium'
 ])
-param skuName string = 'standard'
+param skuName string = 'premium'
 
 resource workspace 'Microsoft.Databricks/workspaces@2024-05-01' = {
   name: workspaceName

@@ -106,7 +106,7 @@ flowchart LR
 │   └── modules/
 │       ├── storage.bicep     # ADLS Gen2 + landing/bronze/silver/gold/checkpoints
 │       ├── eventhubs.bicep   # Event Hubs namespace + hub + SAS rule
-│       ├── databricks.bicep  # Databricks workspace (Standard tier)
+│       ├── databricks.bicep  # Databricks workspace (Premium tier)
 │       └── keyvault.bicep    # Key Vault + 2 secrets (storage key, EH connection string)
 ├── notebooks/
 │   ├── 01_stream_bronze.py   # Event Hubs -> Bronze Delta (streaming)
@@ -126,8 +126,7 @@ flowchart LR
 2. Edit `infra/main.parameters.json` and set:
    - `environment`: `dev` (or any short lowercase name).
    - `location`: your region, e.g. `eastus`.
-   - `databricksSku`: `standard` (the default; `premium` is only needed
-     for Unity Catalog, which this project does not use).
+   - `databricksSku`: `premium` (the default — Standard was retired Oct 1, 2026; Premium is also needed for Unity Catalog, which this project does not use).
    - `eventHubPartitions`: `4` (the default — one per cluster core on
      a single-node DS3_v2; raise it only if you scale the cluster).
    - `eventHubRetentionDays`: `1` (the default; Basic allows 1–7).
@@ -347,8 +346,8 @@ done
 | Resource | Tier | ~Cost |
 |---|---|---|
 | Event Hubs namespace | Basic, 1 throughput unit | ~$11 / month + a few cents per million events |
-| Databricks workspace | Standard | $0 (no workspace charge) |
-| Databricks cluster | Single node, Standard_DS3_v2 | ~$0.50–$0.75 / hour **while running** |
+| Databricks workspace | Premium | $0 (no workspace charge) |
+| Databricks cluster | Single node, Standard_DS3_v2 | ~$1.10 / hour **while running** (Premium all-purpose: ~1.5 DBU × $0.55 + VM) |
 | Storage account (ADLS Gen2) | Standard, hot | < $1 / month for this data volume |
 | Key Vault | Standard | < $1 / month |
 | **Total** | | **~$12–15 / month with the namespace up; a few dollars for a single demo session if you delete the resource group right after** |

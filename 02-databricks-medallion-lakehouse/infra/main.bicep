@@ -16,12 +16,12 @@ param environment string = 'dev'
 @description('Azure region for all resources.')
 param location string = resourceGroup().location
 
-@description('Databricks pricing tier. Standard is the cheapest workspace tier; Premium is required for Unity Catalog, which this project does not use.')
+@description('Databricks pricing tier. Premium is required for new workspaces (Standard was retired Oct 1, 2026); Premium is also required for Unity Catalog, which this project does not use.')
 @allowed([
   'standard'
   'premium'
 ])
-param databricksSku string = 'standard'
+param databricksSku string = 'premium'
 
 var namePrefix = 'lakehouse-${environment}'
 

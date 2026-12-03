@@ -46,10 +46,14 @@ NN-project-name/
 
 ## Cost note
 
-Each project is designed to run on the cheapest workable Azure tiers
-(Basic SQL, serverless where possible) and includes cleanup steps.
-Expect roughly $5–$15/month per project while the resources exist,
-and $0 after you delete the resource group.
+See [COSTS.md](COSTS.md) for the full per-project breakdown (East US,
+pay-as-you-go, checked Dec 2, 2026). Short version: **one demo run of all
+10 projects costs ~$30–45** — deploy, run, capture the screenshots and
+video, then pause or delete. Leaving everything running 24/7 would be
+~$1,200+/month, almost all of it an idle Synapse pool and Fabric
+capacity, so the rule is: pause the pool, terminate the cluster, delete
+the resource group when the demo is done. Project 06 (Fabric) is $0 on
+Microsoft's 60-day free trial.
 
 ## Contributing / questions
 
