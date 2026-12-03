@@ -1,0 +1,22 @@
+{
+  "name": "ds_landing_customers",
+  "properties": {
+    "linkedServiceName": {
+      "referenceName": "ls_adls2",
+      "type": "LinkedServiceReference"
+    },
+    "type": "DelimitedText",
+    "typeProperties": {
+      "location": {
+        "type": "AzureBlobFSLocation",
+        "folderPath": "landing",
+        "fileName": "customers.csv"
+      },
+      "columnDelimiter": ",",
+      "escapeChar": "\\",
+      "firstRowAsHeader": true,
+      "quoteChar": "\""
+    },
+    "schema": []
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "name": "ds_landing_orders",
+  "properties": {
+    "linkedServiceName": {
+      "referenceName": "ls_adls2",
+      "type": "LinkedServiceReference"
+    },
+    "type": "DelimitedText",
+    "typeProperties": {
+      "location": {
+        "type": "AzureBlobFSLocation",
+        "folderPath": "landing",
+        "fileName": "orders.csv"
+      },
+      "columnDelimiter": ",",
+      "escapeChar": "\\",
+      "firstRowAsHeader": true,
+      "quoteChar": "\""
+    },
+    "schema": []
+  }
+}

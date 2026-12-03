@@ -1,0 +1,57 @@
+# Azure Data Engineering Projects
+
+A hands-on portfolio of 10 end-to-end data engineering projects on Microsoft Azure,
+built step by step. Every project is deployable from this repo: infrastructure as
+code (Bicep), pipelines, SQL, sample-data generators, and a build guide you can
+follow start to finish.
+
+**Author:** Manuel Landry Cheumagou — Azure Data Engineer
+**Stack:** Azure Data Factory, Azure Databricks, Microsoft Fabric, Azure Synapse,
+Snowflake, dbt, SQL, Python, ADLS Gen2
+
+## Projects
+
+| # | Project | What it proves | Status |
+|---|---------|----------------|--------|
+| 01 | [Retail ETL with ADF](01-adf-retail-etl/) | ADF pipelines: CSV → ADLS Gen2 (bronze) → Azure SQL star schema (gold), daily trigger | ✅ Complete |
+| 02 | Medallion lakehouse with Databricks + Delta Lake | Bronze/Silver/Gold in a lakehouse, PySpark, incremental loads | 📋 Planned |
+| 03 | Snowflake + dbt ELT | dbt models, tests, docs, snapshots on Snowflake | 📋 Planned |
+| 04 | Streaming with Event Hubs + Databricks | Real-time ingestion with Structured Streaming | 📋 Planned |
+| 05 | Synapse warehouse | Dedicated SQL pool, star schema, serverless SQL views | 📋 Planned |
+| 06 | Microsoft Fabric end to end | Lakehouse, notebooks, semantic model, report | 📋 Planned |
+| 07 | Incremental loads & SCD Type 2 framework | Watermark pattern, reusable for any source | 📋 Planned |
+| 08 | Data quality & observability | Validation rules, pipeline monitoring, alerts, quality dashboard | 📋 Planned |
+| 09 | CI/CD for data pipelines with Bicep + GitHub Actions | IaC + pipeline deployment, dev to prod | 📋 Planned |
+| 10 | Capstone: full modern data platform | Ingest → lakehouse → warehouse → Power BI, with tests and monitoring | 📋 Planned |
+
+## How to use this repo
+
+1. Pick a project folder and read its `README.md` first — each one is
+   self-contained, with prerequisites, architecture, and a step-by-step guide.
+2. Every project follows the same layout:
+
+```text
+NN-project-name/
+├── README.md          # what it proves, architecture, build guide, costs, cleanup
+├── infra/             # Bicep files (no secrets, ever)
+├── adf/ | notebooks/  # pipeline / notebook definitions
+├── sql/               # DDL and stored procedures
+├── data-generator/    # Python script that makes synthetic sample data
+└── .gitignore
+```
+
+3. All data is synthetic. Nothing here contains real customer information,
+   real credentials, or secrets. Secrets are passed at deploy time only
+   (see each project's README).
+
+## Cost note
+
+Each project is designed to run on the cheapest workable Azure tiers
+(Basic SQL, serverless where possible) and includes cleanup steps.
+Expect roughly $5–$15/month per project while the resources exist,
+and $0 after you delete the resource group.
+
+## Contributing / questions
+
+This is a learning portfolio. If a step doesn't work as written, that's a bug
+in the guide — please open an issue describing the step and the error.
