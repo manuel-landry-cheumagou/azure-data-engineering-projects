@@ -1,0 +1,25 @@
+{
+  "name": "ds_bronze_products",
+  "properties": {
+    "linkedServiceName": {
+      "referenceName": "ls_adls2",
+      "type": "LinkedServiceReference"
+    },
+    "parameters": {
+      "runDate": {
+        "type": "String",
+        "defaultValue": "@{formatDateTime(utcnow(), 'yyyyMMdd')}"
+      }
+    },
+    "type": "Parquet",
+    "typeProperties": {
+      "location": {
+        "type": "AzureBlobFSLocation",
+        "folderPath": "bronze/products",
+        "fileName": "@{concat('products_', dataset().runDate, '.parquet')}"
+      },
+      "compressionCodec": "snappy"
+    },
+    "schema": []
+  }
+}

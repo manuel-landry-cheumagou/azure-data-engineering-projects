@@ -1,0 +1,15 @@
+{
+  "name": "ds_stg_customers",
+  "properties": {
+    "linkedServiceName": {
+      "referenceName": "ls_azuresql",
+      "type": "LinkedServiceReference"
+    },
+    "type": "AzureSqlTable",
+    "typeProperties": {
+      "schema": "stg",
+      "table": "stg_customers"
+    },
+    "schema": []
+  }
+}
