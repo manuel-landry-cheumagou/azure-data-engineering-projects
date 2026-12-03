@@ -1,0 +1,20 @@
+# Generated data (recreate with producer/produce_events.py)
+producer/output/
+producer/reference/
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+# Local secrets and settings — never commit these
+.env
+*.env
+local.settings.json
+# Editor / OS
+.vscode/
+.idea/
+.DS_Store
+# Backups
+*.bak
+*.tmp

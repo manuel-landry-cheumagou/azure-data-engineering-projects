@@ -1,0 +1,1 @@
+{"$schema":"https://schema.management.azure.com/schemas/2019-04-01/deploymentParameters.json#","contentVersion":"1.0.0.0","parameters":{"databricksSku":{"value":"standard"},"environment":{"value":"dev"},"eventHubPartitions":{"value":4},"eventHubRetentionDays":{"value":1},"location":{"value":"eastus"}}}

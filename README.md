@@ -7,7 +7,7 @@ follow start to finish.
 
 **Author:** Manuel Landry Cheumagou — Azure Data Engineer
 **Stack:** Azure Data Factory, Azure Databricks, Microsoft Fabric, Azure Synapse,
-Snowflake, dbt, SQL, Python, ADLS Gen2
+dbt, SQL, Python, ADLS Gen2
 
 ## Projects
 
@@ -15,8 +15,8 @@ Snowflake, dbt, SQL, Python, ADLS Gen2
 |---|---------|----------------|--------|
 | 01 | [Retail ETL with ADF](01-adf-retail-etl/) | ADF pipelines: CSV → ADLS Gen2 (bronze) → Azure SQL star schema (gold), daily trigger | ✅ Complete |
 | 02 | [Medallion lakehouse with Databricks + Delta Lake](02-databricks-medallion-lakehouse/) | Bronze/Silver/Gold in a lakehouse, PySpark, incremental loads | ✅ Complete |
-| 03 | Snowflake + dbt ELT | dbt models, tests, docs, snapshots on Snowflake | 📋 Planned |
-| 04 | Streaming with Event Hubs + Databricks | Real-time ingestion with Structured Streaming | 📋 Planned |
+| 03 | dbt on Databricks (models, tests, docs) | dbt models, tests, docs on the lakehouse — Azure-native, no Snowflake | 📋 Planned |
+| 04 | [Real-time streaming with Event Hubs + Databricks](04-eventhubs-streaming/) | Live order events via Event Hubs, Structured Streaming Bronze/Silver/Gold | ✅ Complete |
 | 05 | Synapse warehouse | Dedicated SQL pool, star schema, serverless SQL views | 📋 Planned |
 | 06 | Microsoft Fabric end to end | Lakehouse, notebooks, semantic model, report | 📋 Planned |
 | 07 | Incremental loads & SCD Type 2 framework | Watermark pattern, reusable for any source | 📋 Planned |

@@ -357,8 +357,8 @@ that is a bug in the guide: note the step and the error message.
 
 ## What to learn next
 
-- **Project 03** rebuilds the same retail flow on Snowflake + dbt, so
-  you can compare the lakehouse approach with a warehouse + dbt ELT
-  approach.
+- **Project 03** (dbt on Databricks) rebuilds the same retail flow as
+  dbt models with tests and docs on top of the lakehouse, so you can
+  compare the notebook approach with dbt's versioned, tested models.
 - **Project 07** turns the watermark loader in notebook 04 into a
   reusable incremental-load / SCD Type 2 framework for any source.
