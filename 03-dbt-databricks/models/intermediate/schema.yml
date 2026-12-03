@@ -1,0 +1,27 @@
+# schema.yml — documentation and tests for the intermediate layer.
+
+version: 2
+
+models:
+  - name: int_orders_enriched
+    description: >
+      Every order joined to its product, customer, and category family.
+      One row per order. Orders with an unknown product or customer keep
+      their NULLs here — the fact model filters them out.
+    columns:
+      - name: order_id
+        description: "Business key for an order."
+        tests:
+          - unique
+          - not_null
+      - name: order_date
+        tests:
+          - not_null
+      - name: total_amount
+        description: "Source total. Compare with computed_total to find rows that do not reconcile."
+        tests:
+          - not_null
+      - name: computed_total
+        description: "quantity * unit_price, rounded to cents."
+      - name: category_group
+        description: "Business-friendly family from the product_categories seed (Tech, Home, Leisure, Apparel, Media, Personal Care). NULL when the product is unknown."

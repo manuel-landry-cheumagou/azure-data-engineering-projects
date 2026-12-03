@@ -1,0 +1,104 @@
+# schema.yml — documentation and tests for the marts layer.
+
+version: 2
+
+models:
+  - name: dim_product
+    description: "Product dimension (SCD Type 1). One row per product, with a stable surrogate key and the category family from the seed."
+    columns:
+      - name: product_key
+        description: "Surrogate key: md5 of product_id (see macros/surrogate_key.sql)."
+        tests:
+          - unique
+          - not_null
+      - name: product_id
+        description: "Business key for a product."
+        tests:
+          - unique
+          - not_null
+      - name: product_name
+      - name: category
+      - name: category_group
+        description: "Business-friendly family from the product_categories seed."
+      - name: unit_price
+
+  - name: dim_customer
+    description: "Customer dimension (SCD Type 1). One row per customer, with a stable surrogate key."
+    columns:
+      - name: customer_key
+        description: "Surrogate key: md5 of customer_id (see macros/surrogate_key.sql)."
+        tests:
+          - unique
+          - not_null
+      - name: customer_id
+        description: "Business key for a customer."
+        tests:
+          - unique
+          - not_null
+      - name: email
+      - name: country
+      - name: signup_date
+
+  - name: dim_date
+    description: "Calendar covering every order date in the data. Rebuilt on every run."
+    columns:
+      - name: date_key
+        description: "One row per calendar day."
+        tests:
+          - unique
+          - not_null
+      - name: year
+      - name: month
+      - name: month_name
+      - name: quarter
+      - name: day_of_week
+        description: "Spark dayofweek(): 1 = Sunday … 7 = Saturday."
+      - name: is_weekend
+
+  - name: fact_sales
+    description: "One row per valid order. Incremental (merge on order_id). Orders with an unknown product or customer are excluded — see int_orders_enriched."
+    columns:
+      - name: order_id
+        description: "Business key for an order."
+        tests:
+          - unique
+          - not_null
+      - name: customer_id
+        tests:
+          - relationships:
+              arguments:
+                to: ref('dim_customer')
+                field: customer_id
+      - name: product_id
+        tests:
+          - relationships:
+              arguments:
+                to: ref('dim_product')
+                field: product_id
+      - name: order_date
+        tests:
+          - not_null
+      - name: total_amount
+        tests:
+          - not_null
+
+  - name: monthly_revenue
+    description: "Revenue by month and category family. Compare with Project 02's gold_monthly_revenue (grouped by category) — totals must match."
+    columns:
+      - name: year
+      - name: month
+      - name: category_group
+      - name: revenue
+        tests:
+          - not_null
+
+  - name: top_products
+    description: "Top 10 products by revenue. Compare with Project 02's gold_top_products — same 10 products, same revenue."
+    columns:
+      - name: product_id
+        tests:
+          - unique
+          - not_null
+      - name: revenue
+        tests:
+          - not_null

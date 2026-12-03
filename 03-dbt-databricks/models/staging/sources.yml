@@ -1,0 +1,56 @@
+# sources.yml — the raw tables dbt reads, all written by Project 02.
+#
+# Project 02 notebook 01 writes three Bronze Delta tables into the
+# retail_lakehouse schema: the CSVs exactly as they arrived, plus three
+# audit columns (_ingest_timestamp, _source_file, _batch_date).
+# dbt never writes to these tables — it only reads them.
+#
+# `database: spark_catalog` is the Hive metastore catalog (Project 02
+# default). If your workspace uses Unity Catalog, change database to
+# your catalog name.
+
+version: 2
+
+sources:
+  - name: lakehouse
+    description: "Bronze tables from Project 02 (Databricks medallion lakehouse)."
+    database: spark_catalog
+    schema: retail_lakehouse
+    tables:
+      - name: bronze_products
+        description: "Raw products as they arrived in the landing CSV, plus audit columns."
+        columns:
+          - name: product_id
+            description: "Business key for a product. Unique per product in the generator."
+            tests:
+              - not_null
+          - name: product_name
+            tests:
+              - not_null
+          - name: category
+          - name: unit_price
+      - name: bronze_customers
+        description: "Raw customers as they arrived in the landing CSV, plus audit columns."
+        columns:
+          - name: customer_id
+            description: "Business key for a customer."
+            tests:
+              - not_null
+          - name: first_name
+          - name: last_name
+          - name: email
+          - name: country
+          - name: signup_date
+      - name: bronze_orders
+        description: "Raw orders as they arrived in the landing CSV, plus audit columns."
+        columns:
+          - name: order_id
+            description: "Business key for an order."
+            tests:
+              - not_null
+          - name: customer_id
+          - name: product_id
+          - name: order_date
+          - name: quantity
+          - name: unit_price
+          - name: total_amount

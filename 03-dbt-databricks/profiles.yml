@@ -1,0 +1,32 @@
+# profiles.yml — connection for the retail_dbt project.
+#
+# SAFE TO COMMIT: this file contains no real values. Every credential
+# comes from an environment variable you set on your own machine
+# (see README, Step 2). Never paste a real host, token, or HTTP path
+# into this file.
+#
+# Databricks adapter fields:
+#   host      — your workspace hostname WITHOUT https://, e.g.
+#               adb-1234567890123456.7.azuredatabricks.net
+#               (the adapter adds the scheme itself — including it
+#               breaks the connection)
+#   http_path — the cluster or SQL warehouse path, e.g. /sql/1.0/warehouses/abc123
+#               or /sql/protocolv1/o/1234567890123456/1111-222222-abcdef
+#   token     — a personal access token (Workspace Settings → Access tokens)
+#   catalog   — spark_catalog for the Hive metastore (Project 02 default);
+#               use your Unity Catalog name instead if you have one
+#   schema    — the schema dbt writes its models into. retail_dbt keeps
+#               the dbt star schema separate from Project 02's
+#               retail_lakehouse tables, so you can compare the two.
+
+retail_dbt:
+  target: dev
+  outputs:
+    dev:
+      type: databricks
+      host: "{{ env_var('DATABRICKS_HOST') }}"
+      http_path: "{{ env_var('DATABRICKS_HTTP_PATH') }}"
+      token: "{{ env_var('DATABRICKS_TOKEN') }}"
+      catalog: "{{ env_var('DATABRICKS_CATALOG', 'spark_catalog') }}"
+      schema: retail_dbt
+      threads: 4

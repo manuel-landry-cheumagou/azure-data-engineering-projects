@@ -1,0 +1,58 @@
+# dbt_project.yml — retail_dbt
+# dbt models, tests, and docs on top of the Project 02 lakehouse.
+# dbt Core is free and open source; the Databricks adapter is installed
+# with `pip install dbt-databricks`.
+
+name: retail_dbt
+version: 1.0.0
+config-version: 2
+
+# dbt-core 1.8+ works with the current dbt-databricks adapter.
+# Installed and verified Dec 3, 2026 with dbt-core 1.12.7 and
+# dbt-databricks 1.13.1 (`pip install dbt-databricks`). Keep the pair
+# matched: dbt-databricks 1.13 needs dbt-core 1.12.
+require-dbt-version: [">=1.8.0", "<2.0.0"]
+
+# Connection details live in profiles.yml, which reads them from
+# environment variables — no host, token, or secret is in this repo.
+profile: retail_dbt
+
+model-paths: ["models"]
+seed-paths: ["seeds"]
+test-paths: ["tests"]
+snapshot-paths: ["snapshots"]
+macro-paths: ["macros"]
+target-path: "target"
+clean-targets:
+  - "target"
+  - "dbt_packages"
+  - "logs"
+
+models:
+  retail_dbt:
+    # Staging: one thin view per Bronze source. No business logic here,
+    # only casting, renaming, and deduplication on the business key.
+    staging:
+      +materialized: view
+    # Intermediate: joins and enrichment. Views, so they stay inspectable.
+    intermediate:
+      +materialized: view
+    # Marts: the reporting star schema. Real tables, rebuilt on every run
+    # except the fact, which is incremental (merge on order_id).
+    marts:
+      +materialized: table
+      fact_sales:
+        +materialized: incremental
+        +unique_key: order_id
+        +incremental_strategy: merge
+
+seeds:
+  retail_dbt:
+    # Databricks quotes seed columns by default, which breaks the
+    # lower-case column names dbt writes for Spark. Turn it off.
+    +quote_columns: false
+
+snapshots:
+  retail_dbt:
+    # Snapshot tables land in their own schema, next to the dbt models.
+    +target_schema: snapshots

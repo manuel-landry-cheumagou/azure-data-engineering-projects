@@ -15,7 +15,7 @@ dbt, SQL, Python, ADLS Gen2
 |---|---------|----------------|--------|
 | 01 | [Retail ETL with ADF](01-adf-retail-etl/) | ADF pipelines: CSV → ADLS Gen2 (bronze) → Azure SQL star schema (gold), daily trigger | ✅ Complete |
 | 02 | [Medallion lakehouse with Databricks + Delta Lake](02-databricks-medallion-lakehouse/) | Bronze/Silver/Gold in a lakehouse, PySpark, incremental loads | ✅ Complete |
-| 03 | dbt on Databricks (models, tests, docs) | dbt models, tests, docs on the lakehouse — Azure-native, no Snowflake | 📋 Planned |
+| 03 | [dbt on Databricks (models, tests, docs)](03-dbt-databricks/) | dbt models, tests, docs on the lakehouse — Azure-native, no Snowflake | ✅ Complete |
 | 04 | [Real-time streaming with Event Hubs + Databricks](04-eventhubs-streaming/) | Live order events via Event Hubs, Structured Streaming Bronze/Silver/Gold | ✅ Complete |
 | 05 | [Synapse warehouse](05-synapse-warehouse/) | Dedicated SQL pool, star schema, serverless SQL views | ✅ Complete |
 | 06 | [Microsoft Fabric end to end](06-fabric-end-to-end/) | Lakehouse, notebooks, semantic model, report | ✅ Complete |
