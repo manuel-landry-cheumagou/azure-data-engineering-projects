@@ -18,10 +18,10 @@ dbt, SQL, Python, ADLS Gen2
 | 03 | dbt on Databricks (models, tests, docs) | dbt models, tests, docs on the lakehouse — Azure-native, no Snowflake | 📋 Planned |
 | 04 | [Real-time streaming with Event Hubs + Databricks](04-eventhubs-streaming/) | Live order events via Event Hubs, Structured Streaming Bronze/Silver/Gold | ✅ Complete |
 | 05 | [Synapse warehouse](05-synapse-warehouse/) | Dedicated SQL pool, star schema, serverless SQL views | ✅ Complete |
-| 06 | Microsoft Fabric end to end | Lakehouse, notebooks, semantic model, report | 📋 Planned |
+| 06 | [Microsoft Fabric end to end](06-fabric-end-to-end/) | Lakehouse, notebooks, semantic model, report | ✅ Complete |
 | 07 | Incremental loads & SCD Type 2 framework | Watermark pattern, reusable for any source | 📋 Planned |
 | 08 | Data quality & observability | Validation rules, pipeline monitoring, alerts, quality dashboard | 📋 Planned |
-| 09 | CI/CD for data pipelines with Bicep + GitHub Actions | IaC + pipeline deployment, dev to prod | 📋 Planned |
+| 09 | [CI/CD for data pipelines with Bicep + GitHub Actions](09-cicd-pipelines/) | IaC + pipeline deployment, dev to prod | ✅ Complete |
 | 10 | Capstone: full modern data platform | Ingest → lakehouse → warehouse → Power BI, with tests and monitoring | 📋 Planned |
 
 ## How to use this repo

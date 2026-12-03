@@ -1,0 +1,261 @@
+{
+  "description": "Semantic model for the retail sales Gold marts (Project 06, Microsoft Fabric). Built on the lakehouse SQL analytics endpoint (or the Warehouse from Step 6 \u2014 same tables, same names). This file is the DEFINITION of the model: tables, columns, relationships, and measures in one place so a reviewer can see exactly what the model contains. It is NOT an import file \u2014 Fabric builds semantic models in the portal, so follow Step 7 in the README to build it. Do not invent a .pbix; there is no binary file in this project.",
+  "hidden_from_report_view": [
+    "gold_fact_sales[product_key]",
+    "gold_fact_sales[customer_key]",
+    "gold_fact_sales[date_key]",
+    "gold_dim_product[product_key]",
+    "gold_dim_customer[customer_key]",
+    "gold_dim_date[date_key]"
+  ],
+  "measures": [
+    {
+      "dax": "Total Revenue = SUM(gold_fact_sales[total_amount])",
+      "description": "Total sales revenue. The headline number of the whole report.",
+      "format": "currency (USD, 2 decimals)",
+      "name": "Total Revenue"
+    },
+    {
+      "dax": "Order Count = DISTINCTCOUNT(gold_fact_sales[order_id])",
+      "description": "Number of distinct orders. DISTINCTCOUNT, not COUNTROWS, so a re-loaded order can never be double-counted.",
+      "format": "whole number",
+      "name": "Order Count"
+    },
+    {
+      "dax": "Average Order Value = DIVIDE([Total Revenue], [Order Count])",
+      "description": "Revenue per order. DIVIDE returns blank instead of an error when there are no orders in the filter context.",
+      "format": "currency (USD, 2 decimals)",
+      "name": "Average Order Value"
+    },
+    {
+      "dax": "Total Quantity = SUM(gold_fact_sales[quantity])",
+      "description": "Total units sold. Used on the Product detail page.",
+      "format": "whole number",
+      "name": "Total Quantity"
+    }
+  ],
+  "name": "retail_semantic_model",
+  "notes": [
+    "Only the fact table and the three dimensions are related. The two aggregate tables (gold_monthly_revenue, gold_top_products) are standalone \u2014 they feed one visual each and must not be joined to the fact, or the numbers double-count.",
+    "All four measures live on gold_fact_sales. Do not write measures on the aggregate tables.",
+    "Date filtering in the report uses gold_dim_date[order_date], never the fact's raw order_date column, so slicers filter every visual at once."
+  ],
+  "relationships": [
+    {
+      "cardinality": "many-to-one",
+      "cross_filter_direction": "single",
+      "from_column": "product_key",
+      "from_table": "gold_fact_sales",
+      "note": "Fact filters the product dimension, not the other way round.",
+      "to_column": "product_key",
+      "to_table": "gold_dim_product"
+    },
+    {
+      "cardinality": "many-to-one",
+      "cross_filter_direction": "single",
+      "from_column": "customer_key",
+      "from_table": "gold_fact_sales",
+      "to_column": "customer_key",
+      "to_table": "gold_dim_customer"
+    },
+    {
+      "cardinality": "many-to-one",
+      "cross_filter_direction": "single",
+      "from_column": "date_key",
+      "from_table": "gold_fact_sales",
+      "to_column": "date_key",
+      "to_table": "gold_dim_date"
+    }
+  ],
+  "source": "gold_* tables in the retail_lakehouse (lakehouse SQL analytics endpoint), or the same-named tables in retail_warehouse",
+  "tables": [
+    {
+      "columns": [
+        {
+          "name": "order_id",
+          "type": "integer"
+        },
+        {
+          "name": "product_key",
+          "type": "integer"
+        },
+        {
+          "name": "customer_key",
+          "type": "integer"
+        },
+        {
+          "name": "date_key",
+          "type": "integer"
+        },
+        {
+          "name": "order_date",
+          "type": "date"
+        },
+        {
+          "name": "quantity",
+          "type": "integer"
+        },
+        {
+          "name": "unit_price",
+          "type": "decimal"
+        },
+        {
+          "name": "total_amount",
+          "type": "decimal"
+        }
+      ],
+      "description": "One row per clean order. The fact table \u2014 every measure in this model aggregates it.",
+      "name": "gold_fact_sales"
+    },
+    {
+      "columns": [
+        {
+          "name": "product_key",
+          "type": "integer"
+        },
+        {
+          "name": "product_id",
+          "type": "integer"
+        },
+        {
+          "name": "product_name",
+          "type": "string"
+        },
+        {
+          "name": "category",
+          "type": "string"
+        },
+        {
+          "name": "unit_price",
+          "type": "decimal"
+        }
+      ],
+      "description": "Product dimension (SCD Type 1 \u2014 one row per product).",
+      "name": "gold_dim_product"
+    },
+    {
+      "columns": [
+        {
+          "name": "customer_key",
+          "type": "integer"
+        },
+        {
+          "name": "customer_id",
+          "type": "integer"
+        },
+        {
+          "name": "first_name",
+          "type": "string"
+        },
+        {
+          "name": "last_name",
+          "type": "string"
+        },
+        {
+          "name": "email",
+          "type": "string"
+        },
+        {
+          "name": "country",
+          "type": "string"
+        },
+        {
+          "name": "signup_date",
+          "type": "date"
+        }
+      ],
+      "description": "Customer dimension (SCD Type 1 \u2014 one row per customer).",
+      "name": "gold_dim_customer"
+    },
+    {
+      "columns": [
+        {
+          "name": "date_key",
+          "type": "integer"
+        },
+        {
+          "name": "order_date",
+          "type": "date"
+        },
+        {
+          "name": "year",
+          "type": "integer"
+        },
+        {
+          "name": "quarter",
+          "type": "integer"
+        },
+        {
+          "name": "month",
+          "type": "integer"
+        },
+        {
+          "name": "month_name",
+          "type": "string"
+        },
+        {
+          "name": "day",
+          "type": "integer"
+        },
+        {
+          "name": "day_of_week",
+          "type": "integer"
+        }
+      ],
+      "description": "Date dimension, one row per day in the fact's date range.",
+      "name": "gold_dim_date"
+    },
+    {
+      "columns": [
+        {
+          "name": "year_month",
+          "type": "string"
+        },
+        {
+          "name": "revenue",
+          "type": "decimal"
+        },
+        {
+          "name": "order_count",
+          "type": "integer"
+        },
+        {
+          "name": "total_quantity",
+          "type": "integer"
+        },
+        {
+          "name": "average_order_value",
+          "type": "decimal"
+        }
+      ],
+      "description": "Pre-aggregated revenue per month. Used by the monthly line chart; do not join it to the fact.",
+      "name": "gold_monthly_revenue"
+    },
+    {
+      "columns": [
+        {
+          "name": "product_name",
+          "type": "string"
+        },
+        {
+          "name": "category",
+          "type": "string"
+        },
+        {
+          "name": "revenue",
+          "type": "decimal"
+        },
+        {
+          "name": "order_count",
+          "type": "integer"
+        },
+        {
+          "name": "total_quantity",
+          "type": "integer"
+        }
+      ],
+      "description": "Top 10 products by revenue. Used by the top-products table; do not join it to the fact.",
+      "name": "gold_top_products"
+    }
+  ]
+}
